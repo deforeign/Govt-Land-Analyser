@@ -77,9 +77,21 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-emerald-400/40 bg-emerald-500/10 p-5 shadow-xl shadow-emerald-500/30">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">
-            Govt review console
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">
+              Govt review console
+            </p>
+            <button
+              type="button"
+              onClick={async () => {
+                await fetch("/api/auth/login", { method: "DELETE" });
+                window.location.href = "/login?role=admin";
+              }}
+              className="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-200 transition hover:bg-white/10"
+            >
+              Log out
+            </button>
+          </div>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             Prioritise{" "}
             <span className="bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">

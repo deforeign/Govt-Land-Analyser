@@ -58,10 +58,11 @@ export async function POST(req: NextRequest) {
     return res;
   } catch (error) {
     console.error("Signup error", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    const message =
+      process.env.NODE_ENV === "development" && error instanceof Error
+        ? error.message
+        : "Internal server error";
+    return NextResponse.json({ message }, { status: 500 });
   }
 }
 

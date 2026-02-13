@@ -154,6 +154,18 @@ export default function LoginPage() {
               </button>
             </p>
           )}
+          {role === "admin" && (
+            <p className="pt-1 text-center text-[11px] text-slate-400/80">
+              New admin?{" "}
+              <button
+                type="button"
+                onClick={() => router.push("/admin/signup")}
+                className="font-medium text-amber-300 underline-offset-2 hover:underline"
+              >
+                Register as admin
+              </button>
+            </p>
+          )}
         </form>
       </div>
     </div>
