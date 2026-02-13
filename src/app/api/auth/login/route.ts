@@ -1,23 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectToDatabase } from "@/lib/db";
+import dbConnect from "@/lib/db";
 import { User } from "@/models/User";
 import { verifyPassword, signAuthToken } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password, role } = await req.json();
+    const { email, password } = await req.json();
 
-    if (!email || !password || !role) {
+    if (!email || !password) {
       return NextResponse.json(
-        { message: "Email, password, and role are required" },
+        { message: "Email and password are required" },
         { status: 400 }
       );
     }
 
-    await connectToDatabase();
+    await dbConnect();
 
-    const user = await User.findOne({ email: email.toLowerCase(), role });
+    // Find by email only, let the returned role decide redirect
+    const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
+      return NextResponse.json(
+        { message: "Invalid credentials" },
+        { status: 401 }
+      );
+    }
+
+    if (!user.passwordHash) {
+      // Legacy or malformed account without password; treat as invalid
       return NextResponse.json(
         { message: "Invalid credentials" },
         { status: 401 }
