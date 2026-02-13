@@ -46,3 +46,9 @@ export async function getCurrentUser(): Promise<IUser | null> {
   }
 }
 
+/** Returns the current user if they are an admin; otherwise null. Use for admin-only API routes. */
+export async function requireAdmin(): Promise<IUser | null> {
+  const user = await getCurrentUser();
+  return user?.role === "admin" ? user : null;
+}
+

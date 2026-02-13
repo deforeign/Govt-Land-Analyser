@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import { Application } from "@/models/Application";
-import { getCurrentUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
-    const user = await getCurrentUser();
-    if (!user || user.role !== "admin") {
+    const admin = await requireAdmin();
+    if (!admin) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
